@@ -42,33 +42,48 @@ jobs:
       matrix:
         p: ${{ fromJson(needs.liste.outputs.pays) }}
     steps:
+      - name: Déjà fabriqué depuis moins de 12 h ? (évite les doublons Europe / un pays lancé à part)
+        id: recent
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          d=$(gh api "repos/${{ github.repository }}/releases/tags/cartes" --jq '.id' 2>/dev/null || true)
+          t=""; [ -n "$d" ] && t=$(gh api --paginate "repos/${{ github.repository }}/releases/$d/assets?per_page=100" --jq '.[] | select(.name == "${{ matrix.p.slug }}-complete.bin") | .updated_at' 2>/dev/null | head -1)
+          if [ -n "$t" ] && [ $(( $(date +%s) - $(date -d "$t" +%s) )) -lt 43200 ]; then echo "fait=1" >> "$GITHUB_OUTPUT"; echo "${{ matrix.p.slug }} déjà fabriqué le $t : rien à refaire"; else echo "fait=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.recent.outputs.fait != '1'
       - name: Place sur le disque (grands pays)
+        if: steps.recent.outputs.fait != '1'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - name: osmium
+        if: steps.recent.outputs.fait != '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null
       - name: Téléchargement Geofabrik
+        if: steps.recent.outputs.fait != '1'
         run: |
           # Geofabrik refuse parfois les connexions quand plusieurs pays se téléchargent en même temps : on attend et on réessaie
           for i in 1 2 3 4 5 6 7 8 9 10; do curl -4 -sSfL --retry 4 --retry-delay 30 --retry-all-errors -C - -o pays.pbf '${{ matrix.p.pbf }}' && break; echo "essai $i raté, pause"; sleep $((60 * i)); done
           ls -lh pays.pbf
       - name: Allégée
+        if: steps.recent.outputs.fait != '1'
         run: |
           osmium tags-filter pays.pbf w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,track,cycleway,path,road w/waterway=river,stream,canal n/amenity=drinking_water,shelter n/tourism=camp_site,alpine_hut,wilderness_hut -o leger.pbf --overwrite
           osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=point,linestring -o - | python3 outils/decouper.py allegee '${{ matrix.p.slug }}-allegee.bin' 'meta-${{ matrix.p.slug }}-allegee.json' '${{ matrix.p.id }}' '${{ matrix.p.iso }}'
           rm -f leger.pbf
       - name: Complète
+        if: steps.recent.outputs.fait != '1'
         run: |
           osmium tags-filter pays.pbf w/highway w/waterway=river,stream,canal n/amenity=drinking_water,shelter,toilets,pharmacy,fuel n/tourism=camp_site,alpine_hut,wilderness_hut n/place=city,town,village,hamlet n/shop=supermarket,convenience,bakery,butcher,greengrocer n/railway=station,halt wr/natural=water,wood wr/landuse=forest -o complet.pbf --overwrite
           rm -f pays.pbf
           osmium export complet.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=point,linestring,polygon -o - | python3 outils/decouper.py complete '${{ matrix.p.slug }}-complete.bin' 'meta-${{ matrix.p.slug }}-complete.json' '${{ matrix.p.id }}' '${{ matrix.p.iso }}'
           rm -f complet.pbf
       - name: Dépôt dans la release « cartes »
+        if: steps.recent.outputs.fait != '1'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release view cartes > /dev/null 2>&1 || gh release create cartes --title "Cartes du carnet" --notes "Cartes hors ligne de 🌊 Itinéraires (données © les contributeurs d'OpenStreetMap, licence ODbL, via Geofabrik)." || true
           gh release upload cartes '${{ matrix.p.slug }}-allegee.bin' '${{ matrix.p.slug }}-complete.bin' --clobber
       - uses: actions/upload-artifact@v4
+        if: steps.recent.outputs.fait != '1'
         with: { name: 'meta-${{ matrix.p.slug }}', path: 'meta-*.json' }
   index:
     needs: [liste, fabriquer]
