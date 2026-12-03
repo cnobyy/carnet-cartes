@@ -24,21 +24,37 @@ def cap(a, b):
 def ecart(x, y): d = abs(x - y) % 180.0; return min(d, 180.0 - d)
 
 routes, rivieres = [], []
-for ligne in sys.stdin:
-    ligne = ligne.strip()
-    if not ligne: continue
-    try: f = json.loads(ligne)
-    except Exception: continue
-    g, p = f.get('geometry') or {}, f.get('properties') or {}
-    if g.get('type') != 'LineString': continue
-    pts = [(c[1], c[0]) for c in g['coordinates']]
-    if len(pts) < 2: continue
+def lire(flux, garder):
+    for ligne in flux:
+        ligne = ligne.strip()
+        if not ligne: continue
+        try: f = json.loads(ligne)
+        except Exception: continue
+        g, p = f.get('geometry') or {}, f.get('properties') or {}
+        if g.get('type') != 'LineString': continue
+        pts = [(round(c[1], 5), round(c[0], 5)) for c in g['coordinates']]
+        if len(pts) >= 2: garder(pts, p)
+def riviere(pts, p):
+    if p.get('waterway') in ('river', 'canal'): rivieres.append((pts, p.get('name') or ''))
+# 03/12 : grands pays (France, Allemagne) = trop de routes en mémoire → d'abord les rivières (2e argument : fichier à part),
+# puis seulement les routes qui passent à moins de ~800 m d'une rivière
+pres = None
+if len(sys.argv) > 2:
+    with open(sys.argv[2], encoding='utf-8') as fe: lire(fe, riviere)
+    pres = set()
+    for pts, _ in rivieres:
+        for la, lo in pts:
+            ci, cj = int(math.floor(la / C)), int(math.floor(lo / C))
+            for u in (-2, -1, 0, 1, 2):
+                for v in (-2, -1, 0, 1, 2): pres.add((ci + u, cj + v))
+def route(pts, p):
     if p.get('highway') in ROUTES:
-        if p.get('highway') == 'path' and p.get('bicycle') not in ('yes', 'designated', 'permissive'): continue
+        if p.get('highway') == 'path' and p.get('bicycle') not in ('yes', 'designated', 'permissive'): return
+        if pres is not None and not any((int(math.floor(la / C)), int(math.floor(lo / C))) in pres for la, lo in pts): return
         ref, nm = p.get('ref') or '', p.get('name') or ''
         routes.append((pts, ref if ref == nm else ref + (' · ' if ref and nm else '') + nm))
-    elif p.get('waterway') in ('river', 'canal'):
-        rivieres.append((pts, p.get('name') or ''))
+    elif pres is None: riviere(pts, p)
+lire(sys.stdin, route)
 print(len(routes), 'routes ·', len(rivieres), 'bouts de rivière', file=sys.stderr)
 
 # --- grille des segments de route

@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix:
         p: ${{ fromJson(needs.liste.outputs.pays) }}
     steps:
@@ -73,7 +73,10 @@ jobs:
           osmium tags-filter pays.pbf w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,track,cycleway,path,road w/waterway=river,stream,canal n/amenity=drinking_water,shelter n/tourism=camp_site,alpine_hut,wilderness_hut -o leger.pbf --overwrite
           osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=point,linestring -o - | python3 outils/decouper.py allegee '${{ matrix.p.slug }}-allegee.bin' 'meta-${{ matrix.p.slug }}-allegee.json' '${{ matrix.p.id }}' '${{ matrix.p.iso }}'
           # 🌊 Vallées : routes qui longent une rivière + altitude Copernicus (outils/vallees.py)
-          osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=linestring -o - | python3 outils/vallees.py '${{ matrix.p.slug }}.json.gz'
+          osmium tags-filter leger.pbf w/waterway=river,canal -o eau.pbf --overwrite
+          osmium export eau.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=linestring -o eau.geojsonseq --overwrite
+          osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=linestring -o - | python3 outils/vallees.py '${{ matrix.p.slug }}.json.gz' eau.geojsonseq
+          rm -f eau.pbf eau.geojsonseq
           rm -f leger.pbf
       - name: Complète
         if: steps.recent.outputs.fait != '1'
