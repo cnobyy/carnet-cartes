@@ -1,5 +1,31 @@
 {
- "pays": {},
- "maj": "2026-12-03 08:33",
+ "pays": {
+  "andorra": {
+   "id": "andorra",
+   "iso": "AD",
+   "nom": "Andorra",
+   "versions": {
+    "complete": {
+     "fichier": "andorra-complete.bin",
+     "taille": 1366815,
+     "morceaux": 5,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "andorra-allegee.bin",
+     "taille": 573526,
+     "morceaux": 5,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    42.25,
+    1.25,
+    42.75,
+    2.0
+   ]
+  }
+ },
+ "maj": "2026-12-03 08:36",
  "url": "https://github.com/cnobyy/carnet-cartes/releases/download/cartes/"
 }
