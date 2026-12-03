@@ -49,8 +49,133 @@
     44.0,
     4.5
    ]
+  },
+  "belarus": {
+   "id": "belarus",
+   "iso": "BY",
+   "nom": "Belarus",
+   "versions": {
+    "complete": {
+     "fichier": "belarus-complete.bin",
+     "taille": 103386179,
+     "morceaux": 591,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "belarus-allegee.bin",
+     "taille": 44673964,
+     "morceaux": 559,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    50.75,
+    22.75,
+    56.25,
+    33.0
+   ]
+  },
+  "macedonia": {
+   "id": "macedonia",
+   "iso": "MK",
+   "nom": "Macedonia",
+   "versions": {
+    "allegee": {
+     "fichier": "macedonia-allegee.bin",
+     "taille": 9488125,
+     "morceaux": 70,
+     "date": "2026-12-03"
+    },
+    "complete": {
+     "fichier": "macedonia-complete.bin",
+     "taille": 15328298,
+     "morceaux": 73,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    40.5,
+    20.25,
+    42.5,
+    23.5
+   ]
+  },
+  "finland": {
+   "id": "finland",
+   "iso": "FI",
+   "nom": "Finland",
+   "versions": {
+    "allegee": {
+     "fichier": "finland-allegee.bin",
+     "taille": 128158879,
+     "morceaux": 1237,
+     "date": "2026-12-03"
+    },
+    "complete": {
+     "fichier": "finland-complete.bin",
+     "taille": 328684529,
+     "morceaux": 1270,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    59.5,
+    19.0,
+    70.5,
+    31.75
+   ]
+  },
+  "ukraine": {
+   "id": "ukraine",
+   "iso": "UA",
+   "nom": "Ukraine",
+   "versions": {
+    "allegee": {
+     "fichier": "ukraine-allegee.bin",
+     "taille": 157430627,
+     "morceaux": 1392,
+     "date": "2026-12-03"
+    },
+    "complete": {
+     "fichier": "ukraine-complete.bin",
+     "taille": 292696696,
+     "morceaux": 1425,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    44.25,
+    21.75,
+    53.0,
+    40.5
+   ]
+  },
+  "romania": {
+   "id": "romania",
+   "iso": "RO",
+   "nom": "Romania",
+   "versions": {
+    "complete": {
+     "fichier": "romania-complete.bin",
+     "taille": 148459235,
+     "morceaux": 565,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "romania-allegee.bin",
+     "taille": 86607374,
+     "morceaux": 555,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    42.75,
+    20.0,
+    48.5,
+    30.0
+   ]
   }
  },
- "maj": "2026-12-03 11:21",
+ "maj": "2026-12-03 12:30",
  "url": "https://github.com/cnobyy/carnet-cartes/releases/download/cartes/"
 }
