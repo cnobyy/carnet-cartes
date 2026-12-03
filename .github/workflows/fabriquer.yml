@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: l
         run: |
-          curl -sSfL -o idx.json https://download.geofabrik.de/index-v1-nogeom.json
+          curl -4 -sSfL --retry 6 --retry-delay 10 --retry-all-errors -o idx.json https://download.geofabrik.de/index-v1-nogeom.json
           echo "pays=$(python3 outils/liste.py idx.json '${{ github.event.inputs.pays || 'europe' }}')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with: { name: catalogue, path: catalogue.json }
@@ -47,7 +47,7 @@ jobs:
       - name: osmium
         run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null
       - name: Téléchargement Geofabrik
-        run: curl -sSfL --retry 3 -o pays.pbf '${{ matrix.p.pbf }}' && ls -lh pays.pbf
+        run: curl -4 -sSfL --retry 6 --retry-delay 15 --retry-all-errors -C - -o pays.pbf '${{ matrix.p.pbf }}' && ls -lh pays.pbf
       - name: Allégée
         run: |
           osmium tags-filter pays.pbf w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,track,cycleway,path,road w/waterway=river,stream,canal n/amenity=drinking_water,shelter n/tourism=camp_site,alpine_hut,wilderness_hut -o leger.pbf --overwrite
