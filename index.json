@@ -24,8 +24,33 @@
     42.75,
     2.0
    ]
+  },
+  "spain": {
+   "id": "spain",
+   "iso": "ES",
+   "nom": "Spain",
+   "versions": {
+    "allegee": {
+     "fichier": "spain-allegee.bin",
+     "taille": 413483313,
+     "morceaux": 992,
+     "date": "2026-12-03"
+    },
+    "complete": {
+     "fichier": "spain-complete.bin",
+     "taille": 613599302,
+     "morceaux": 1000,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    35.0,
+    -9.5,
+    44.0,
+    4.5
+   ]
   }
  },
- "maj": "2026-12-03 08:36",
+ "maj": "2026-12-03 09:53",
  "url": "https://github.com/cnobyy/carnet-cartes/releases/download/cartes/"
 }
