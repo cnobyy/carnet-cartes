@@ -1,5 +1,5 @@
-# (03/12 13:2x : relance après correction du contrôle « déjà fabriqué »)
 #!/usr/bin/env python3
+# (03/12 13:2x : relance après correction du contrôle « déjà fabriqué »)
 # 🌊 Carnet de route — couche « Vallées » d'un pays : les routes qui LONGENT une rivière (à côté ET dans la même
 # direction), en tracés continus, avec l'altitude (relief Copernicus GLO-90, 90 m) pour la pente.
 # Entrée : osmium export geojsonseq (routes + cours d'eau, propriétés @id + étiquettes) sur stdin.
