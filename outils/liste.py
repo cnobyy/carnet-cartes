@@ -8,5 +8,5 @@ cat = [{'id': p['id'], 'nom': p.get('name', p['id']), 'parent': p.get('parent', 
         'pbf': p.get('urls', {}).get('pbf', '')} for p in f if p.get('urls', {}).get('pbf')]
 json.dump(cat, open('catalogue.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 if demande == 'europe': l = [c for c in cat if c['parent'] == 'europe' and c['iso']]
-else: l = [c for c in cat if c['id'] == demande or c['id'].endswith('/' + demande)]
+else: l = [c for c in cat if c['id'] == demande.split('/')[-1]]  # « europe/spain » ou « spain »
 print(json.dumps([{'id': c['id'], 'iso': c['iso'] or c['id'].split('/')[-1], 'pbf': c['pbf'], 'slug': c['id'].replace('/', '_')} for c in l]))
