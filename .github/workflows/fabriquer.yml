@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 4
       matrix:
         p: ${{ fromJson(needs.liste.outputs.pays) }}
     steps:
@@ -47,7 +47,10 @@ jobs:
       - name: osmium
         run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null
       - name: Téléchargement Geofabrik
-        run: curl -4 -sSfL --retry 6 --retry-delay 15 --retry-all-errors -C - -o pays.pbf '${{ matrix.p.pbf }}' && ls -lh pays.pbf
+        run: |
+          # Geofabrik refuse parfois les connexions quand plusieurs pays se téléchargent en même temps : on attend et on réessaie
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -4 -sSfL --retry 4 --retry-delay 30 --retry-all-errors -C - -o pays.pbf '${{ matrix.p.pbf }}' && break; echo "essai $i raté, pause"; sleep $((60 * i)); done
+          ls -lh pays.pbf
       - name: Allégée
         run: |
           osmium tags-filter pays.pbf w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,track,cycleway,path,road w/waterway=river,stream,canal n/amenity=drinking_water,shelter n/tourism=camp_site,alpine_hut,wilderness_hut -o leger.pbf --overwrite
