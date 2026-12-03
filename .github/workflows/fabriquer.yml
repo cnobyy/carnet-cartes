@@ -3,6 +3,7 @@
 # un seul pays (identifiant Geofabrik, ex. europe/spain). Deux versions par pays : allégée (routes, chemins, cours d'eau,
 # points d'eau, abris) et complète (+ villes et villages, forêts, lacs, commerces, gares…). Fichiers : release « cartes ».
 name: Fabrication des cartes
+run-name: "Cartes : ${{ github.event.inputs.pays || 'europe' }}" # le carnet reconnaît le pays de chaque fabrication
 on:
   schedule:
     - cron: '17 3 2 * *'
