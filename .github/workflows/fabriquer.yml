@@ -5,6 +5,9 @@
 name: Fabrication des cartes
 run-name: "Cartes : ${{ github.event.inputs.pays || 'europe' }}" # le carnet reconnaît le pays de chaque fabrication
 on:
+  push:
+    branches: [main]
+    paths: ['outils/vallees.py'] # nouvelle méthode des vallées : toute l'Europe refaite une fois
   schedule:
     - cron: '17 3 2 * *'
   workflow_dispatch:
@@ -48,7 +51,8 @@ jobs:
         run: |
           d=$(gh api "repos/${{ github.repository }}/releases/tags/cartes" --jq '.id' 2>/dev/null || true)
           t=""; [ -n "$d" ] && t=$(gh api --paginate "repos/${{ github.repository }}/releases/$d/assets?per_page=100" --jq '.[] | select(.name == "${{ matrix.p.slug }}-complete.bin") | .updated_at' 2>/dev/null | head -1)
-          if [ -n "$t" ] && [ $(( $(date +%s) - $(date -d "$t" +%s) )) -lt 43200 ]; then echo "fait=1" >> "$GITHUB_OUTPUT"; echo "${{ matrix.p.slug }} déjà fabriqué le $t : rien à refaire"; else echo "fait=0" >> "$GITHUB_OUTPUT"; fi
+          v=$(gh api "repos/${{ github.repository }}/contents/${{ matrix.p.slug }}.json.gz?ref=vallees" --jq '.sha' 2>/dev/null || true)
+          if [ -n "$t" ] && [ -n "$v" ] && [ $(( $(date +%s) - $(date -d "$t" +%s) )) -lt 43200 ]; then echo "fait=1" >> "$GITHUB_OUTPUT"; echo "${{ matrix.p.slug }} déjà fabriqué le $t : rien à refaire"; else echo "fait=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.recent.outputs.fait != '1'
       - name: Place sur le disque (grands pays)
@@ -56,7 +60,7 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - name: osmium
         if: steps.recent.outputs.fait != '1'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool > /dev/null && pip install -q rasterio
       - name: Téléchargement Geofabrik
         if: steps.recent.outputs.fait != '1'
         run: |
@@ -68,6 +72,8 @@ jobs:
         run: |
           osmium tags-filter pays.pbf w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,track,cycleway,path,road w/waterway=river,stream,canal n/amenity=drinking_water,shelter n/tourism=camp_site,alpine_hut,wilderness_hut -o leger.pbf --overwrite
           osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=point,linestring -o - | python3 outils/decouper.py allegee '${{ matrix.p.slug }}-allegee.bin' 'meta-${{ matrix.p.slug }}-allegee.json' '${{ matrix.p.id }}' '${{ matrix.p.iso }}'
+          # 🌊 Vallées : routes qui longent une rivière + altitude Copernicus (outils/vallees.py)
+          osmium export leger.pbf -f geojsonseq -a type,id -x print_record_separator=false --geometry-types=linestring -o - | python3 outils/vallees.py '${{ matrix.p.slug }}.json.gz'
           rm -f leger.pbf
       - name: Complète
         if: steps.recent.outputs.fait != '1'
@@ -85,6 +91,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.recent.outputs.fait != '1'
         with: { name: 'meta-${{ matrix.p.slug }}', path: 'meta-*.json' }
+      - uses: actions/upload-artifact@v4
+        if: steps.recent.outputs.fait != '1'
+        with: { name: 'vallees-${{ matrix.p.slug }}', path: '${{ matrix.p.slug }}.json.gz' }
   index:
     needs: [liste, fabriquer]
     if: always() && needs.liste.result == 'success'
@@ -100,3 +109,21 @@ jobs:
           git add index.json catalogue.json
           git commit -m "Cartes : index du $(date +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: 🌊 Vallées → branche « vallees » (une seule version, lue par le carnet sur raw.githubusercontent.com)
+        run: |
+          mkdir -p v && cd v
+          git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin vallees && git checkout -q FETCH_HEAD -- . || true
+          for f in ../metas/vallees-*/*.json.gz; do [ -f "$f" ] && cp "$f" .; done
+          python3 - <<'PY'
+          import glob, gzip, json, os, time
+          idx = {}
+          for f in sorted(glob.glob('*.json.gz')):
+              try: d = json.load(gzip.open(f)); idx[f[:-8]] = {'taille': os.path.getsize(f), 'date': d.get('date'), 'traces': len(d['t']), 'km': round(sum(t['l'] for t in d['t']) / 1000)}
+              except Exception as e: print(f, e)
+          json.dump({'maj': time.strftime('%Y-%m-%d %H:%M'), 'pays': idx}, open('index.json', 'w'), ensure_ascii=False, indent=1)
+          print(len(idx), 'pays avec vallées')
+          PY
+          git checkout -q --orphan vallees-neuf && git add -A
+          git -c user.name=fabrication -c user.email=fabrication@users.noreply.github.com commit -q -m "Vallées du $(date +%F)"
+          git push -q -f origin vallees-neuf:vallees
