@@ -51,7 +51,7 @@ jobs:
         run: |
           d=$(gh api "repos/${{ github.repository }}/releases/tags/cartes" --jq '.id' 2>/dev/null || true)
           t=""; [ -n "$d" ] && t=$(gh api --paginate "repos/${{ github.repository }}/releases/$d/assets?per_page=100" --jq '.[] | select(.name == "${{ matrix.p.slug }}-complete.bin") | .updated_at' 2>/dev/null | head -1)
-          v=$(gh api "repos/${{ github.repository }}/contents/${{ matrix.p.slug }}.json.gz?ref=vallees" --jq '.sha' 2>/dev/null || true)
+          v=$(gh api "repos/${{ github.repository }}/contents/${{ matrix.p.slug }}.json.gz?ref=vallees" --jq '.sha' 2>/dev/null) || v="" # 404 : gh écrit l'erreur sur la sortie, il faut tester le code de retour
           if [ -n "$t" ] && [ -n "$v" ] && [ $(( $(date +%s) - $(date -d "$t" +%s) )) -lt 43200 ]; then echo "fait=1" >> "$GITHUB_OUTPUT"; echo "${{ matrix.p.slug }} déjà fabriqué le $t : rien à refaire"; else echo "fait=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.recent.outputs.fait != '1'
