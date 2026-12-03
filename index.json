@@ -174,8 +174,133 @@
     48.5,
     30.0
    ]
+  },
+  "slovakia": {
+   "id": "slovakia",
+   "iso": "SK",
+   "nom": "Slovakia",
+   "versions": {
+    "complete": {
+     "fichier": "slovakia-complete.bin",
+     "taille": 95597600,
+     "morceaux": 165,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "slovakia-allegee.bin",
+     "taille": 55778828,
+     "morceaux": 154,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    47.25,
+    16.25,
+    49.75,
+    22.75
+   ]
+  },
+  "poland": {
+   "id": "poland",
+   "iso": "PL",
+   "nom": "Poland",
+   "versions": {
+    "complete": {
+     "fichier": "poland-complete.bin",
+     "taille": 447985485,
+     "morceaux": 778,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "poland-allegee.bin",
+     "taille": 217740147,
+     "morceaux": 757,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    48.75,
+    14.0,
+    55.0,
+    24.25
+   ]
+  },
+  "greece": {
+   "id": "greece",
+   "iso": "GR",
+   "nom": "Greece",
+   "versions": {
+    "complete": {
+     "fichier": "greece-complete.bin",
+     "taille": 169245321,
+     "morceaux": 475,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "greece-allegee.bin",
+     "taille": 127354858,
+     "morceaux": 451,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    34.75,
+    19.25,
+    42.0,
+    29.75
+   ]
+  },
+  "malta": {
+   "id": "malta",
+   "iso": "MT",
+   "nom": "Malta",
+   "versions": {
+    "complete": {
+     "fichier": "malta-complete.bin",
+     "taille": 1777599,
+     "morceaux": 4,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "malta-allegee.bin",
+     "taille": 1132770,
+     "morceaux": 4,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    35.75,
+    14.0,
+    36.25,
+    14.75
+   ]
+  },
+  "germany": {
+   "id": "germany",
+   "iso": "DE",
+   "nom": "Germany",
+   "versions": {
+    "complete": {
+     "fichier": "germany-complete.bin",
+     "taille": 897988349,
+     "morceaux": 874,
+     "date": "2026-12-03"
+    },
+    "allegee": {
+     "fichier": "germany-allegee.bin",
+     "taille": 524234714,
+     "morceaux": 860,
+     "date": "2026-12-03"
+    }
+   },
+   "bbox": [
+    47.25,
+    5.75,
+    55.25,
+    15.25
+   ]
   }
  },
- "maj": "2026-12-03 12:30",
+ "maj": "2026-12-03 20:34",
  "url": "https://github.com/cnobyy/carnet-cartes/releases/download/cartes/"
 }
