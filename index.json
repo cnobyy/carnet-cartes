@@ -1,0 +1,263 @@
+{
+ "maj": "2026-12-03 20:35",
+ "pays": {
+  "albania": {
+   "taille": 96844,
+   "date": "2026-12-03",
+   "traces": 255,
+   "km": 1804
+  },
+  "andorra": {
+   "taille": 3940,
+   "date": "2026-12-03",
+   "traces": 10,
+   "km": 68
+  },
+  "austria": {
+   "taille": 472194,
+   "date": "2026-12-03",
+   "traces": 600,
+   "km": 9406
+  },
+  "belarus": {
+   "taille": 425776,
+   "date": "2026-12-03",
+   "traces": 1339,
+   "km": 7919
+  },
+  "belgium": {
+   "taille": 184935,
+   "date": "2026-12-03",
+   "traces": 347,
+   "km": 3754
+  },
+  "bosnia-herzegovina": {
+   "taille": 208202,
+   "date": "2026-12-03",
+   "traces": 375,
+   "km": 3854
+  },
+  "bulgaria": {
+   "taille": 373133,
+   "date": "2026-12-03",
+   "traces": 827,
+   "km": 6490
+  },
+  "croatia": {
+   "taille": 155466,
+   "date": "2026-12-03",
+   "traces": 400,
+   "km": 2843
+  },
+  "cyprus": {
+   "taille": 45575,
+   "date": "2026-12-03",
+   "traces": 106,
+   "km": 880
+  },
+  "czech-republic": {
+   "taille": 305970,
+   "date": "2026-12-03",
+   "traces": 514,
+   "km": 6355
+  },
+  "denmark": {
+   "taille": 45184,
+   "date": "2026-12-03",
+   "traces": 174,
+   "km": 889
+  },
+  "estonia": {
+   "taille": 76493,
+   "date": "2026-12-03",
+   "traces": 262,
+   "km": 1450
+  },
+  "faroe-islands": {
+   "taille": 1429,
+   "date": "2026-12-03",
+   "traces": 5,
+   "km": 21
+  },
+  "finland": {
+   "taille": 306984,
+   "date": "2026-12-03",
+   "traces": 1055,
+   "km": 6088
+  },
+  "georgia": {
+   "taille": 342504,
+   "date": "2026-12-03",
+   "traces": 755,
+   "km": 5997
+  },
+  "germany": {
+   "taille": 1705686,
+   "date": "2026-12-03",
+   "traces": 2970,
+   "km": 35757
+  },
+  "greece": {
+   "taille": 352377,
+   "date": "2026-12-03",
+   "traces": 834,
+   "km": 6537
+  },
+  "hungary": {
+   "taille": 283734,
+   "date": "2026-12-03",
+   "traces": 610,
+   "km": 5047
+  },
+  "iceland": {
+   "taille": 108059,
+   "date": "2026-12-03",
+   "traces": 301,
+   "km": 1695
+  },
+  "italy": {
+   "taille": 1525445,
+   "date": "2026-12-03",
+   "traces": 3307,
+   "km": 29721
+  },
+  "latvia": {
+   "taille": 121963,
+   "date": "2026-12-03",
+   "traces": 421,
+   "km": 2357
+  },
+  "liechtenstein": {
+   "taille": 3002,
+   "date": "2026-12-03",
+   "traces": 3,
+   "km": 52
+  },
+  "lithuania": {
+   "taille": 118621,
+   "date": "2026-12-03",
+   "traces": 407,
+   "km": 2498
+  },
+  "luxembourg": {
+   "taille": 24993,
+   "date": "2026-12-03",
+   "traces": 30,
+   "km": 515
+  },
+  "macedonia": {
+   "taille": 64527,
+   "date": "2026-12-03",
+   "traces": 158,
+   "km": 1134
+  },
+  "malta": {
+   "taille": 71,
+   "date": "2026-12-03",
+   "traces": 0,
+   "km": 0
+  },
+  "moldova": {
+   "taille": 94878,
+   "date": "2026-12-03",
+   "traces": 224,
+   "km": 1707
+  },
+  "monaco": {
+   "taille": 72,
+   "date": "2026-12-03",
+   "traces": 0,
+   "km": 0
+  },
+  "montenegro": {
+   "taille": 38129,
+   "date": "2026-12-03",
+   "traces": 89,
+   "km": 757
+  },
+  "netherlands": {
+   "taille": 279755,
+   "date": "2026-12-03",
+   "traces": 704,
+   "km": 5419
+  },
+  "norway": {
+   "taille": 551886,
+   "date": "2026-12-03",
+   "traces": 1577,
+   "km": 9249
+  },
+  "poland": {
+   "taille": 927682,
+   "date": "2026-12-03",
+   "traces": 2701,
+   "km": 19430
+  },
+  "portugal": {
+   "taille": 322119,
+   "date": "2026-12-03",
+   "traces": 832,
+   "km": 6861
+  },
+  "romania": {
+   "taille": 734416,
+   "date": "2026-12-03",
+   "traces": 1584,
+   "km": 12884
+  },
+  "serbia": {
+   "taille": 336197,
+   "date": "2026-12-03",
+   "traces": 760,
+   "km": 6176
+  },
+  "slovakia": {
+   "taille": 229952,
+   "date": "2026-12-03",
+   "traces": 404,
+   "km": 4387
+  },
+  "slovenia": {
+   "taille": 111847,
+   "date": "2026-12-03",
+   "traces": 188,
+   "km": 2263
+  },
+  "spain": {
+   "taille": 2143133,
+   "date": "2026-12-03",
+   "traces": 4496,
+   "km": 39617
+  },
+  "sweden": {
+   "taille": 424327,
+   "date": "2026-12-03",
+   "traces": 1395,
+   "km": 7636
+  },
+  "switzerland": {
+   "taille": 233181,
+   "date": "2026-12-03",
+   "traces": 387,
+   "km": 4758
+  },
+  "turkey": {
+   "taille": 762387,
+   "date": "2026-12-03",
+   "traces": 1730,
+   "km": 13161
+  },
+  "ukraine": {
+   "taille": 1445984,
+   "date": "2026-12-03",
+   "traces": 3803,
+   "km": 27998
+  },
+  "united-kingdom": {
+   "taille": 843617,
+   "date": "2026-12-03",
+   "traces": 2521,
+   "km": 16378
+  }
+ }
+}
